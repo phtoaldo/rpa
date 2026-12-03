@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Portal Cooperativa (fictício) - Login</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header>Cooperativa Exemplo <small>portal de treino — dados fictícios</small></header>
+<main>
+  <h1>Acesso do operador</h1>
+  <form id="login">
+    <label for="u">Usuário</label><input id="u" data-testid="usuario" autocomplete="off">
+    <label for="p">Senha</label><input id="p" type="password" data-testid="senha">
+    <button type="submit" data-testid="entrar">Entrar</button>
+  </form>
+  <div class="msg sys" data-testid="erro-login"></div>
+  <p class="aviso">Usuário: operador / senha: senha123</p>
+</main>
+<script>
+document.getElementById("login").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const ok = document.getElementById("u").value === "operador" &&
+             document.getElementById("p").value === "senha123";
+  if (ok) { sessionStorage.setItem("logado", "1"); location.href = "proposta.html"; }
+  else {
+    const m = document.querySelector('[data-testid="erro-login"]');
+    m.textContent = "Usuário ou senha inválidos (3 tentativas bloqueiam o acesso)";
+    m.style.display = "block";
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Portal Cooperativa (fictício) - Proposta</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<script>if (!sessionStorage.getItem("logado")) location.href = "index.html";</script>
+<header>Cooperativa Exemplo <small>Nova proposta de crédito</small></header>
+<main>
+  <h1>Proposta de crédito pessoal</h1>
+  <form id="f" data-testid="form-proposta">
+    <label>CPF do associado</label><input data-testid="cpf" placeholder="000.000.000-00">
+    <label>Nome</label><input data-testid="nome">
+    <label>Valor solicitado (R$)</label><input data-testid="valor">
+    <label>Renda mensal (R$)</label><input data-testid="renda">
+    <button type="submit" data-testid="enviar">Enviar proposta</button>
+  </form>
+  <div class="spin" data-testid="processando">Processando...</div>
+  <div class="msg ok" data-testid="protocolo"></div>
+  <div class="msg neg" data-testid="erro-negocio"></div>
+  <div class="msg sys" data-testid="erro-sistema"></div>
+</main>
+<script>
+// ?instabilidade=0.3 -> 30% das vezes o "sistema" falha (metade trava, metade dá 503)
+const instab = Number(new URLSearchParams(location.search).get("instabilidade") || 0);
+const $ = (id) => document.querySelector(`[data-testid="${id}"]`);
+const show = (id, text) => { $("processando").style.display = "none"; $(id).textContent = text; $(id).style.display = "block"; };
+
+document.getElementById("f").addEventListener("submit", (e) => {
+  e.preventDefault();
+  ["protocolo", "erro-negocio", "erro-sistema"].forEach((id) => $(id).style.display = "none");
+  $("enviar").disabled = true;
+  $("processando").style.display = "block";
+  const r = Math.random();
+  const delay = 300 + Math.random() * 900;  // tempo de resposta variável, como na vida real
+  if (r < instab / 2) return;               // trava: nunca responde (robô deve dar timeout)
+  setTimeout(async () => {
+    if (r < instab) return show("erro-sistema", "Erro 503 - Serviço temporariamente indisponível");
+    try {
+      const resp = await fetch("/api/propostas", {
+        method: "POST", headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({cpf: $("cpf").value, nome: $("nome").value,
+                              valor: $("valor").value, renda: $("renda").value}),
+      });
+      const body = await resp.json();
+      if (resp.status === 201) return show("protocolo", body.protocolo);
+      if (resp.status === 409) return show("erro-negocio", body.erro);
+      show("erro-sistema", "Erro " + resp.status);
+    } catch (err) { show("erro-sistema", "Falha de comunicação: " + err); }
+  }, delay);
+});
+</script>
+</body>
+</html>

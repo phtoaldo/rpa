@@ -1,0 +1,15 @@
+# Versões fixadas: o robô roda igual na sua máquina, na VM de homologação e na de produção.
+selenium==4.54.0
+playwright==1.65.3
+PyAutoGUI==0.9.54
+PyGetWindow==0.0.9
+pyperclip==1.11.0
+pywinauto==0.6.9
+opencv-python==5.1.0.95
+pillow==13.0.0
+openpyxl==3.1.5
+pydantic==2.14.4
+pydantic-settings==2.16.3
+tenacity==9.2.1
+loguru==0.8.0
+pytest==9.2.0
