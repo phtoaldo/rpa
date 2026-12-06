@@ -42,6 +42,7 @@ def test_proposta_valida_passa():
     (CPF_OK, 0, 2000, "maior que zero"),
     (CPF_OK, 1000, 0, "Renda"),
     (CPF_OK, 30_000, 2000, "política"),
+    (CPF_OK, 2000, 900, "mínimo")
 ])
 def test_proposta_invalida(cpf, valor, renda, msg):
     with pytest.raises(BusinessException, match=msg):

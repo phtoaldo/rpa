@@ -44,7 +44,7 @@ class PropostaPage:
 
     def submit(self, timeout_s: float) -> str:
         """Envia e devolve o protocolo. Tela pode terminar de 3 jeitos."""
-        self.browser.click(tid("enviar"))
+        self.browser.click(tid("btn-enviar"))
         found = self.browser.wait_any(
             [tid("protocolo"), tid("erro-negocio"), tid("erro-sistema")], timeout_s)
         text = self.browser.get_text(found)

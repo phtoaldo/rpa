@@ -12,7 +12,7 @@
     <label>Nome</label><input data-testid="nome">
     <label>Valor solicitado (R$)</label><input data-testid="valor">
     <label>Renda mensal (R$)</label><input data-testid="renda">
-    <button type="submit" data-testid="enviar">Enviar proposta</button>
+    <button type="submit" data-testid="btn-enviar">Enviar proposta</button>
   </form>
   <div class="spin" data-testid="processando">Processando...</div>
   <div class="msg ok" data-testid="protocolo"></div>
@@ -28,7 +28,7 @@ const show = (id, text) => { $("processando").style.display = "none"; $(id).text
 document.getElementById("f").addEventListener("submit", (e) => {
   e.preventDefault();
   ["protocolo", "erro-negocio", "erro-sistema"].forEach((id) => $(id).style.display = "none");
-  $("enviar").disabled = true;
+  $("btn-enviar").disabled = true;
   $("processando").style.display = "block";
   const r = Math.random();
   const delay = 300 + Math.random() * 900;  // tempo de resposta variável, como na vida real
